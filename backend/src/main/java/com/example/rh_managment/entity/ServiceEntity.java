@@ -5,13 +5,16 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import lombok.EqualsAndHashCode;
 
-import java.time.LocalDateTime;
+
+
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "service")
-public class ServiceEntity {
+public class ServiceEntity extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,11 +35,4 @@ public class ServiceEntity {
     @Column(name = "status_service", nullable = false)
     private ServiceStatus statusService = ServiceStatus.ACTIVE;
 
-    @CreationTimestamp
-    @Column(name = "created_at_service", updatable = false)
-    private LocalDateTime createdAtService;
-
-    @UpdateTimestamp
-    @Column(name = "updated_at_service")
-    private LocalDateTime updatedAtService;
 }

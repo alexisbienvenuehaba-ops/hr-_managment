@@ -30,8 +30,6 @@ public class ServiceMapper {
         r.setNameService(e.getNameService());
         r.setDescriptionService(e.getDescriptionService());
         r.setStatusService(e.getStatusService());
-        r.setCreatedAtService(e.getCreatedAtService());
-        r.setUpdatedAtService(e.getUpdatedAtService());
         return r;
     }
 }

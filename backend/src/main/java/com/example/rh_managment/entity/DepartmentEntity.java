@@ -3,15 +3,17 @@ package com.example.rh_managment.entity;
 import com.example.rh_managment.enums.DepartmentStatus;
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDateTime;
+import lombok.EqualsAndHashCode;
+
+
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "department")
-public class DepartmentEntity {
+public class DepartmentEntity extends BaseEntity {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,11 +29,5 @@ public class DepartmentEntity {
     @Column(nullable = false)
     private DepartmentStatus status = DepartmentStatus.ACTIVE;
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt;
 
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
 }
