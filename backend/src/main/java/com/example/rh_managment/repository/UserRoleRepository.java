@@ -9,4 +9,5 @@ import java.util.List;
 public interface UserRoleRepository extends JpaRepository<UserRoleEntity, UserRoleId> {
     List<UserRoleEntity> findByUser_IdUser(Long idUser);
     List<UserRoleEntity> findByRole_IdRole(Long idRole);
+
 }
